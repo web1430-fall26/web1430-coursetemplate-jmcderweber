@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 3 - DOM Pattern Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>DOM Pattern Library</h1>
+    <nav aria-label="Pattern navigation">
+      <a href="#accordion">Accordion</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#filter">Live Filter</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accordion" class="pattern-section">
+      <h2>Accordion / FAQ</h2>
+      <p class="description">Use the buttons to reveal one answer at a time. Only one FAQ item remains open.</p>
+
+      <div class="accordion">
+        <h3>
+          <button class="accordion-trigger" type="button" id="faq-trigger-1" aria-expanded="true" aria-controls="faq-panel-1">
+            <span>What is the DOM?</span><span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
+          <p>The DOM is the browser's tree representation of an HTML document.</p>
+        </div>
+
+        <h3>
+          <button class="accordion-trigger" type="button" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-panel-2">
+            <span>What is event delegation?</span><span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="accordion-panel hidden" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2">
+          <p>Event delegation handles events for a group of elements through a listener on a shared parent.</p>
+        </div>
+
+        <h3>
+          <button class="accordion-trigger" type="button" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-panel-3">
+            <span>Why add ARIA attributes?</span><span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="accordion-panel hidden" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3">
+          <p>ARIA attributes communicate state and relationships to assistive technologies.</p>
+        </div>
+
+        <h3>
+          <button class="accordion-trigger" type="button" id="faq-trigger-4" aria-expanded="false" aria-controls="faq-panel-4">
+            <span>Which keys can open an item?</span><span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="accordion-panel hidden" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4">
+          <p>Press Tab to focus a trigger, then Enter or Space to toggle it. Up and Down arrows also move focus.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>View accordion HTML</summary>
+        <pre><code>&lt;h3&gt;
+  &lt;button aria-expanded="false" aria-controls="panel-1"&gt;Question&lt;/button&gt;
+&lt;/h3&gt;
+&lt;div id="panel-1" role="region"&gt;Answer&lt;/div&gt;</code></pre>
+      </details>
+    </section>
+
+    <section id="tabs" class="pattern-section">
+      <h2>Tabbed Interface</h2>
+      <p class="description">Select a tab to view its content. Use Left and Right arrow keys to move between tabs.</p>
+
+      <div class="tabs">
+        <div class="tab-list" role="tablist" aria-label="Course topics">
+          <button type="button" role="tab" id="tab-html" aria-selected="true" aria-controls="panel-html" tabindex="0">HTML</button>
+          <button type="button" role="tab" id="tab-css" aria-selected="false" aria-controls="panel-css" tabindex="-1">CSS</button>
+          <button type="button" role="tab" id="tab-js" aria-selected="false" aria-controls="panel-js" tabindex="-1">JavaScript</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-html" aria-labelledby="tab-html">
+          <h3>HTML</h3>
+          <p>HTML provides meaningful structure and accessible labels for a web page.</p>
+        </div>
+        <div class="tab-panel hidden" role="tabpanel" id="panel-css" aria-labelledby="tab-css">
+          <h3>CSS</h3>
+          <p>CSS controls layout, color, spacing, and visual feedback for interaction states.</p>
+        </div>
+        <div class="tab-panel hidden" role="tabpanel" id="panel-js" aria-labelledby="tab-js">
+          <h3>JavaScript</h3>
+          <p>JavaScript updates elements and manages keyboard and pointer interactions.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>View tabs HTML</summary>
+        <pre><code>&lt;div role="tablist"&gt;
+  &lt;button role="tab" aria-selected="true"
+          aria-controls="panel-1" id="tab-1"&gt;Tab 1&lt;/button&gt;
+&lt;/div&gt;
+&lt;div role="tabpanel" id="panel-1" aria-labelledby="tab-1"&gt;Content&lt;/div&gt;</code></pre>
+      </details>
+    </section>
+
+    <section id="filter" class="pattern-section">
+      <h2>Live Filter</h2>
+      <p class="description">Filter the catalog instantly by typing a name or category into the search field.</p>
+
+      <div class="filter-demo">
+        <label for="filter-input">Search courses</label>
+        <input type="search" id="filter-input" placeholder="Try “design” or “code”" autocomplete="off">
+        <p id="filter-count" class="filter-count" aria-live="polite">Showing 8 of 8 items</p>
+
+        <ul class="filter-list">
+          <li class="filter-item" data-search="html structure semantic markup"><h3>HTML Foundations</h3><p>Structure</p></li>
+          <li class="filter-item" data-search="css layout design styles"><h3>CSS Layout</h3><p>Design</p></li>
+          <li class="filter-item" data-search="javascript code logic programming"><h3>JavaScript Basics</h3><p>Code</p></li>
+          <li class="filter-item" data-search="accessibility inclusive design a11y"><h3>Accessibility</h3><p>Design</p></li>
+          <li class="filter-item" data-search="responsive css mobile layout"><h3>Responsive Web</h3><p>Code</p></li>
+          <li class="filter-item" data-search="dom javascript events"><h3>DOM Events</h3><p>Code</p></li>
+          <li class="filter-item" data-search="figma visual design prototype"><h3>Interface Design</h3><p>Design</p></li>
+          <li class="filter-item" data-search="testing debugging code quality"><h3>Web Testing</h3><p>Code</p></li>
+        </ul>
+        <p class="empty-state hidden" role="status">No results</p>
+      </div>
+
+      <details>
+        <summary>View filter HTML</summary>
+        <pre><code>&lt;label for="filter-input"&gt;Search courses&lt;/label&gt;
+&lt;input id="filter-input" type="search"&gt;
+&lt;p aria-live="polite"&gt;Showing 8 of 8 items&lt;/p&gt;
+&lt;ul&gt;&lt;li class="filter-item"&gt;Item&lt;/li&gt;&lt;/ul&gt;</code></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="patterns.js"></script>
+</body>
+</html>
