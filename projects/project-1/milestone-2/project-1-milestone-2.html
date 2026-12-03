@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 1 - Interactive Style Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Interactive Style Guide</h1>
+
+    <section class="typography">
+        <h2>Typography</h2>
+        <ul>
+            <li>Font: Museo-Moderno, sans-serif, 400 (Regular)</li>
+            <li>Scale:</li>
+            <li>Base: 16 px</li>
+            <li>Body: 1 rem (16 px)</li>
+            <li class="text-small">Small: 0.75 rem (12 px)</li>
+            <li class="text-large">Large: 1.125 rem (18 px)</li>
+            <li><h1>Heading 1: 3 rem (48 px)</h1></li>
+            <li><h2>Heading 2: 2 rem (32 px)</h2></li>
+            <li><h3>Heading 3: 1.5 rem (24 px)</h3></li>
+            <li><h4>Heading 4: 1.25 rem (20 px)</h4></li>
+        </ul>
+    </section>
+
+    <section class="colors">
+        <!-- AI was used to generate the swatch template -->
+        <div class="swatch">
+            <div class="swatch-color brand"></div>
+            <div class="swatch-info">
+            <h3>Brand Color</h3>
+            <p>#0036CC</p>
+            <p>Primary brand color used for emphasis and identity.</p>
+            </div>
+        </div>
+
+        <div class="swatch">
+            <div class="swatch-color background"></div>
+            <div class="swatch-info">
+            <h3>Background Color</h3>
+            <p>#87BFFF</p>
+            <p>Used for page backgrounds and large surfaces.</p>
+            </div>
+        </div>
+
+        <div class="swatch">
+            <div class="swatch-color accent"></div>
+            <div class="swatch-info">
+            <h3>Accent Color</h3>
+            <p>#DD0000</p>
+            <p>Used for attention-grabbing details.</p>
+            </div>
+        </div>
+
+        <div class="swatch">
+            <div class="swatch-color text"></div>
+            <div class="swatch-info">
+            <h3>Text Color</h3>
+            <p>#000000</p>
+            <p>Default color for body text.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ─── Accordion FAQ ──────────────────────────────────────── -->
+    <section class="accordion">
+      <h2>Accordions</h2>
+
+      <div class="accordion-item">
+        <button class="accordion-question" aria-expanded="false" aria-controls="accordion-answer-1">
+          Accordion button
+        </button>
+        <div class="accordion-answer" id="accordion-answer-1" hidden>
+          <p>Accordion answer 1</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-question" aria-expanded="false" aria-controls="accordion-answer-2">
+          Accordion button
+        </button>
+        <div class="accordion-answer" id="accordion-answer-2" hidden>
+          <p>Accordion answer 2</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-question" aria-expanded="false" aria-controls="accordion-answer-3">
+          Accordion button
+        </button>
+        <div class="accordion-answer" id="accordion-answer-3" hidden>
+          <p>Accordion answer 3</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-question" aria-expanded="false" aria-controls="accordion-answer-4">
+          Accordion button
+        </button>
+        <div class="accordion-answer" id="accordion-answer-4" hidden>
+          <p>Accordion answer 4</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-question" aria-expanded="false" aria-controls="accordion-answer-5">
+          Accordion button
+        </button>
+        <div class="accordion-answer" id="accordion-answer-5" hidden>
+          <p>Accordion answer 5</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-question" aria-expanded="false" aria-controls="accordion-answer-6">
+          Accordion button
+        </button>
+        <div class="accordion-answer" id="accordion-answer-6" hidden>
+          <p>Accordion answer 6</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Tabbed panel ─────────────────────────────────────────── -->
+    <section class="tabs-section">
+      <h2>Tabs</h2>
+
+      <div class="tab-list" role="tablist" aria-label="tabs">
+        <button role="tab" aria-selected="true"  aria-controls="panel-1" id="tab-1">Tab 1</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-2"     id="tab-2">Tab 2</button>
+        <button role="tab" aria-selected="false" aria-controls="panel-3"  id="tab-3">Tab 3</button>
+      </div>
+
+      <div role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+        <h3>Tab 1</h3>
+        <p>Space in tab 1</p>
+      </div>
+
+      <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+        <h3>Tab 2</h3>
+        <p>Space in tab 2</p>
+      </div>
+
+      <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+        <h3>Tab 3</h3>
+        <p>Space in tab 3</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="project-1-milestone-2.js" defer></script>
+</body>
+</html>
