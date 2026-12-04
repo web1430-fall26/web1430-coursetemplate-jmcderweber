@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700&display=swap');
+/* AI was used to turn many of the magic numbers into CSS variables */
+:root {
+    /* Colors */
+    --brand-color: #003de4;
+    --brand-text-color: #FFFFFF;
+    --text-color: #000000;
+    --background-color: #87bfff;
+    --accent-color: #dd0000;
+
+    /* Typography */
+    --font-family: "MuseoModerno", sans-serif;
+    --font-weight-regular: 400;
+
+    --font-size-small: 0.75rem;
+    --font-size-body: 1rem;
+    --font-size-large: 1.125rem;
+    --font-size-h4: 1.25rem;
+    --font-size-h3: 1.5rem;
+    --font-size-h2: 2rem;
+    --font-size-h1: 3rem;
+
+    /* Spacing */
+    --spacing-small: 0.4rem;
+    --spacing-medium: 1rem;
+
+    /* Dimensions */
+    --swatch-width: 120px;
+    --swatch-height: 100px;
+
+    /* Borders */
+    --border-radius: 8px;
+
+        /* Code styling, AI generated */
+    --font-family-code: Consolas, Monaco, monospace;
+
+    --font-size-code: 0.875rem;
+    --font-size-code-inline: 0.875em;
+
+    --code-text-color: var(--brand-color);
+    --code-background: rgba(0, 61, 228, 0.08);
+
+    --code-block-text: #e2e8f0;
+    --code-block-background: #1e293b;
+
+    --code-padding-inline: 0.15em 0.35em;
+    --code-block-padding: 1.25rem;
+
+    --code-border-radius: var(--border-radius);
+    --code-line-height: 1.6;
+}
+
+.museomoderno-regular,
+body {
+    font-family: var(--font-family);
+    font-optical-sizing: auto;
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+}
+
+html {
+    font-size: 100%;
+}
+
+.text-small {
+    font-size: var(--font-size-small);
+}
+
+body,
+.text-body {
+    font-size: var(--font-size-body);
+}
+
+.text-large {
+    font-size: var(--font-size-large);
+}
+
+h4 {
+    font-size: var(--font-size-h4);
+}
+
+h3 {
+    font-size: var(--font-size-h3);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+}
+
+/* AI was used to generate the swatch template */
+.swatch-container {
+    display: grid;
+    gap: var(--spacing-medium);
+}
+
+.swatch {
+    display: grid;
+    grid-template-columns: var(--swatch-width) 1fr;
+    gap: var(--spacing-medium);
+    align-items: center;
+}
+
+.swatch-color {
+    height: var(--swatch-height);
+    border-radius: var(--border-radius);
+}
+
+.swatch-info h3,
+.swatch-info p {
+    margin: 0 0 var(--spacing-small);
+}
+
+/* Swatch colors */
+.brand {
+    background-color: var(--brand-color);
+}
+
+.background {
+    background-color: var(--background-color);
+}
+
+.accent {
+    background-color: var(--accent-color);
+}
+
+.text {
+    background-color: var(--text-color);
+}
+
+/*AI generated pre and code styling */
+
+/* Inline code */
+code {
+    font-family: var(--font-family-code);
+    font-size: var(--font-size-code-inline);
+    color: var(--code-text-color);
+    background-color: var(--code-background);
+    padding: var(--code-padding-inline);
+    border-radius: var(--code-border-radius);
+}
+
+/* Code blocks */
+pre {
+    font-family: var(--font-family-code);
+    background-color: var(--code-block-background);
+    color: var(--code-block-text);
+    padding: var(--code-block-padding);
+    border-radius: var(--code-border-radius);
+    overflow-x: auto;
+    line-height: var(--code-line-height);
+    font-size: var(--font-size-code);
+    margin: var(--spacing-medium) 0;
+}
+
+/* Code inside code blocks */
+pre code {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+}

@@ -31,6 +31,24 @@
 
     /* Borders */
     --border-radius: 8px;
+
+        /* Code styling, AI generated */
+    --font-family-code: Consolas, Monaco, monospace;
+
+    --font-size-code: 0.875rem;
+    --font-size-code-inline: 0.875em;
+
+    --code-text-color: var(--brand-color);
+    --code-background: rgba(0, 61, 228, 0.08);
+
+    --code-block-text: #e2e8f0;
+    --code-block-background: #1e293b;
+
+    --code-padding-inline: 0.15em 0.35em;
+    --code-block-padding: 1.25rem;
+
+    --code-border-radius: var(--border-radius);
+    --code-line-height: 1.6;
 }
 
 .museomoderno-regular,
@@ -112,4 +130,39 @@ h1 {
 
 .text {
     background-color: var(--text-color);
+}
+
+/*AI generated pre and code styling */
+
+/* Inline code */
+code {
+    font-family: var(--font-family-code);
+    font-size: var(--font-size-code-inline);
+    color: var(--code-text-color);
+    background-color: var(--code-background);
+    padding: var(--code-padding-inline);
+    border-radius: var(--code-border-radius);
+}
+
+/* Code blocks */
+pre {
+    font-family: var(--font-family-code);
+    background-color: var(--code-block-background);
+    color: var(--code-block-text);
+    padding: var(--code-block-padding);
+    border-radius: var(--code-border-radius);
+    overflow-x: auto;
+    line-height: var(--code-line-height);
+    font-size: var(--font-size-code);
+    margin: var(--spacing-medium) 0;
+}
+
+/* Code inside code blocks */
+pre code {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
 }
