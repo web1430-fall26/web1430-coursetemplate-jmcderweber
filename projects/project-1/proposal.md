@@ -31,7 +31,7 @@ Base: 16 px
  - Large: 1.125 rem (18 px)
  - Heading 1: 3 rem (48 px)
  - Heading 2: 2 rem (32 px)
- - Heading 3: 1.5 rem (28 px)
+ - Heading 3: 1.5 rem (24 px)
  - Heading 4: 1.25 rem (20 px)
 
 
