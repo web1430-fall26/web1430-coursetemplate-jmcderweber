@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 3 - DOM Pattern Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>DOM Pattern Library</h1>
+  </header>
+
+  <main>
+    <section class="accordion-demo">
+      <h2>Accordion</h2>
+      <div class="accordion" role="tablist">
+        <button class="accordion-header" role="tab">Section 1</button>
+        <div class="accordion-content" role="tabpanel">
+          <p>Content for section 1.</p>
+        </div>
+        <button class="accordion-header" role="tab">Section 2</button>
+        <div class="accordion-content" role="tabpanel">
+          <p>Content for section 2.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabs-demo">
+      <h2>Tabs</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab">Tab 1</button>
+        <button class="tab" role="tab">Tab 2</button>
+        <button class="tab" role="tab">Tab 3</button>
+      </div>
+      <div class="tab-content" role="tabpanel">
+        <p>Content for tab 1.</p>
+      </div>
+    </section>
+
+    <section class="filter-demo">
+      <h2>Filter</h2>
+      <input type="text" id="filter-input" placeholder="Search...">
+      <span id="filter-count"></span>
+      <div class="filter-items">
+        <div class("filter-item") data-search("item 1")>Item 1</div>
+        <div class("filter-item") data-search("item 2")>Item 2</div>
+        <div class("filter-item") data-search("item 3")>Item 3</div>
+      </div>
+      <div class("empty-state hidden")>No items found.</div>
+    </section>
+  </main>
+
+  <script src="patterns.js"></script>
+</body>
+</html>
