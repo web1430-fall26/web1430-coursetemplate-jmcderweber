@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700&display=swap');
-/* AI was used to turn many of the magic numbers into CSS variables */
+/* AI was used for most of the styling, and to turn many of the magic numbers into CSS variables */
+/* Untouched sections include the color choices, heading sizes, and font choice */
 :root {
     /* Colors */
     --brand-color: #003de4;
@@ -7,6 +8,9 @@
     --text-color: #000000;
     --background-color: #87bfff;
     --accent-color: #dd0000;
+
+    --disabled-button-background-color: #e2e8f0;
+    --disabled-button-text-color: #7e7e7e; 
 
     /* Typography */
     --font-family: "MuseoModerno", sans-serif;
@@ -92,12 +96,8 @@ h1 {
 }
 
 /* AI was used to generate the swatch template */
-.swatch-container {
-    display: grid;
-    gap: var(--spacing-medium);
-}
-
-.swatch {
+/* Swatches */
+.swatch, .spacing-token {
     display: grid;
     grid-template-columns: var(--swatch-width) 1fr;
     gap: var(--spacing-medium);
@@ -109,7 +109,7 @@ h1 {
     border-radius: var(--border-radius);
 }
 
-.swatch-info h3,
+.swatch-info h4,
 .swatch-info p {
     margin: 0 0 var(--spacing-small);
 }
@@ -123,12 +123,28 @@ h1 {
     background-color: var(--background-color);
 }
 
-.accent {
+.accent { 
     background-color: var(--accent-color);
 }
 
 .text {
     background-color: var(--text-color);
+}
+
+.brand-text {
+    color: var(--brand-text-color);
+}
+/* End of Swatches */
+
+/* Spacing */
+.spacing-small {
+    height: var(--spacing-small);
+    margin: var(--spacing-small);
+}
+
+.spacing-medium {
+    height: var(--spacing-medium);
+    margin: var(--spacing-medium);
 }
 
 /*AI generated pre and code styling */
@@ -164,4 +180,54 @@ pre code {
     padding: 0;
     border-radius: 0;
     font-size: inherit;
+}
+
+
+/*Button Styling*/
+/* background-color - defines the background color of a button
+color - defines the text color of a button
+border - defines the border of a button
+padding - defines the space between the text and the border of a button
+border-radius - adds rounded corners to a button
+box-shadow - adds shadows to a button
+text-align - centers the text of a button
+font-size - defines the font size of the text on a button
+text-decoration - removes the underline for <a> elements used as buttons
+cursor - changes the mouse cursor when hovering over the button */
+
+button{
+    background-color: var(--brand-color);
+    color: var(--brand-text-color);
+    cursor: pointer;
+}
+
+
+/* Focused state for buttons */
+button:focus{
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: var(--border-radius) solid var(--accent-color)
+}
+
+.focus{
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: var(--border-radius) solid var(--accent-color)
+}
+
+
+/* Hover state for buttons */
+button:hover{
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.hover{
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+button:disabled{
+    background-color: var(--disabled-button-background-color);
+    color: var(--disabled-button-text-color);
 }

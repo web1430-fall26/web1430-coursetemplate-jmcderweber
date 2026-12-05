@@ -1,16 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<header>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project 1 - Interactive Style Guide</title>
   <link rel="stylesheet" href="style.css">
-</head>
+
+  <!-- todo: navigation -->
+    <nav>
+        <ul>
+            <li><a href="#Design-Tokens">Design Tokens</a></li>
+            <li><a href="#Typography">Typography</a></li>
+            <li><a href="#Spacing">Spacing</a></li>
+            <li><a href="#Buttons">Buttons</a></li>
+            <li><a href="#Cards">Cards</a></li>
+            <li><a href="#Interactive-Patterns">Interactive Patterns</a></li>
+        </ul>
+    </nav>
+</header>
 <body>
   <main>
     <h1>Interactive Style Guide</h1>
 
-    <section class="typography">
+    <h2 id="Design-Tokens">Design Tokens</h2>
+
+    <h3>Colors</h3>
+    <section id="colors" class="colors swatch-container">
+
+        <!-- AI was used to generate the swatch template -->
+        <div class="swatch">
+            <div class="swatch-color brand"></div>
+                <div class="swatch-info">
+                <h4>Brand Color</h4>
+                <code>--brand-color: #003de4</code>
+                <p>Primary brand color used for emphasis and identity.</p>
+                </div>
+        </div>
+
+        <div class="swatch">
+            <div class="swatch-color background"></div>
+                <div class="swatch-info">
+                <h4>Background Color</h4>
+                <code>--background-color: #87bfff</code>
+                <p>Used for page backgrounds and large surfaces.</p>
+                </div>
+        </div>
+
+        <div class="swatch">
+            <div class="swatch-color accent"></div>
+                <div class="swatch-info">
+                <h4>Accent Color</h4>
+                <code>--accent-color: #dd0000</code>
+                <p>Used for attention-grabbing details.</p>
+                </div>
+        </div>
+
+        <div class="swatch">
+            <div class="swatch-color text"></div>
+                <div class="swatch-info">
+                <h4>Text Color</h4>
+                <code>--text-color: #000000</code>
+                <p>Default color for body text.</p>
+                </div>
+        </div>
+
+        <div class="swatch">
+            <div class="swatch-color brand-text"></div>
+                <div class="swatch-info">
+                <h4>Brand Text Color (White)</h4>
+                <code>--brand-text-color: #FFFFFF</code>
+                <p>Color for text that makes up the brand.</p>
+                </div>
+        </div>
+
+    </section>
+
+    <section id="spacing" class="spacing-tokens">
+        <h3>Spacing Tokens</h3>
+            <div>
+                <p>Spacing tokens are used to create consistent spacing throughout the design.</p>
+                
+                <pre><code><div class="spacing-small accent spacing-token"></div>--spacing-small: 0.4rem</code></pre> - Small spacing token
+                <pre><code><div class="spacing-medium accent spacing-token"></div>--spacing-medium: 1rem</code></pre> - Medium spacing token
+                
+            </div>
+        
+    </section>
+
+    <section id="typography" class="typography">
         <h2>Typography</h2>
         
           <p>Font: MuseoModerno, sans-serif, 400 (Regular)</p>
@@ -53,47 +130,68 @@
           }</code></pre>
 
     </section>
+    <!-- End of Typography -->
 
-    <section class="colors">
-        <!-- AI was used to generate the swatch template -->
-        <div class="swatch">
-            <div class="swatch-color brand"></div>
-            <div class="swatch-info">
-            <h3>Brand Color</h3>
-            <p>#0036CC</p>
-            <p>Primary brand color used for emphasis and identity.</p>
-            </div>
+    <section id="buttons" class="buttons">
+
+            <!-- Buttons 
+            Primary button
+            Secondary button
+            Destructive/danger button
+            Icon button (button with an icon and a visible or visually-hidden label) -->
+        <h2>Buttons</h2>
+        <div class = "buttons-container-default">
+            <h4>Default Button State</h4>
+            <button class="primary-button">Primary Button</button>
+            <button class="secondary-button">Secondary Button</button>
+            <button class="destructive-button">Destructive/Danger Button</button>
+            <button class="icon-button">
+                <span class="icon" aria-hidden="true">🔍</span>
+                <span class="visually-hidden">Search</span>
+            </button>
         </div>
-
-        <div class="swatch">
-            <div class="swatch-color background"></div>
-            <div class="swatch-info">
-            <h3>Background Color</h3>
-            <p>#87BFFF</p>
-            <p>Used for page backgrounds and large surfaces.</p>
-            </div>
+        <div class = "buttons-container-hover">
+            <h4>Hover Button State</h4>
+            <button class="primary-button hover">Primary Button</button>
+            <button class="secondary-button hover">Secondary Button</button>
+            <button class="destructive-button hover">Destructive/Danger Button</button>
+            <button class="icon-button hover">
+                <span class="icon" aria-hidden="true">🔍</span>
+                <span class="visually-hidden">Search</span>
+            </button>
         </div>
-
-        <div class="swatch">
-            <div class="swatch-color accent"></div>
-            <div class="swatch-info">
-            <h3>Accent Color</h3>
-            <p>#DD0000</p>
-            <p>Used for attention-grabbing details.</p>
-            </div>
+        <div class = "buttons-container-focus">
+            <h4>Focused Button State</h4>
+            <button class="primary-button focus">Primary Button</button>
+            <button class="secondary-button focus">Secondary Button</button>
+            <button class="destructive-button focus">Destructive/Danger Button</button>
+            <button class="icon-button focus">
+                <span class="icon" aria-hidden="true">🔍</span>
+                <span class="visually-hidden">Search</span>
+            </button>
         </div>
-
-        <div class="swatch">
-            <div class="swatch-color text"></div>
-            <div class="swatch-info">
-            <h3>Text Color</h3>
-            <p>#000000</p>
-            <p>Default color for body text.</p>
-            </div>
+        <div class = "buttons-container-disabled">
+            <h4>Disabled Button State</h4>
+            <button class="primary-button" disabled>Primary Button</button>
+            <button class="secondary-button" disabled>Secondary Button</button>
+            <button class="destructive-button" disabled>Destructive/Danger Button</button>
+            <button class="icon-button" disabled>
+                <span class="icon" aria-hidden="true">🔍</span>
+                <span class="visually-hidden">Search</span>
+            </button>
         </div>
+        
+    </section>
+  
 
+    <section id="cards">
+        <h2>Cards</h2>
+          <!-- Cards -->Cards placeholder text
     </section>
 
+
+    <!-- Interactive Patterns (Finished) -->
+     <div id="Interactive-Patterns"></div>
     <!-- ─── Accordion FAQ ──────────────────────────────────────── -->
     <section class="accordion">
       <h2>Accordions</h2>
@@ -180,6 +278,6 @@
     </section>
   </main>
 
-  <script src="project-1-milestone-2.js" defer></script>
+  <script src="project-1.js" defer></script>
 </body>
 </html>
