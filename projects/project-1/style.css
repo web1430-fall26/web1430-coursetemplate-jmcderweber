@@ -9,9 +9,6 @@
     --background-color: #87bfff;
     --accent-color: #dd0000;
 
-    --disabled-button-background-color: #e2e8f0;
-    --disabled-button-text-color: #7e7e7e; 
-
     /* Typography */
     --font-family: "MuseoModerno", sans-serif;
     --font-weight-regular: 400;
@@ -60,6 +57,7 @@ body {
     font-optical-sizing: auto;
     font-weight: var(--font-weight-regular);
     font-style: normal;
+    background-color: var(--background-color);
 }
 
 html {
@@ -159,27 +157,22 @@ code {
     border-radius: var(--code-border-radius);
 }
 
-/* Code blocks */
+/* Preformatted text */
 pre {
-    font-family: var(--font-family-code);
-    background-color: var(--code-block-background);
-    color: var(--code-block-text);
-    padding: var(--code-block-padding);
-    border-radius: var(--code-border-radius);
     overflow-x: auto;
     line-height: var(--code-line-height);
-    font-size: var(--font-size-code);
     margin: var(--spacing-medium) 0;
 }
 
-/* Code inside code blocks */
+/* Code blocks */
 pre code {
-    font-family: inherit;
-    color: inherit;
-    background: none;
-    padding: 0;
-    border-radius: 0;
-    font-size: inherit;
+    display: block;
+    font-family: var(--font-family-code);
+    color: var(--code-block-text);
+    background-color: var(--code-block-background);
+    padding: var(--code-block-padding);
+    border-radius: var(--code-border-radius);
+    font-size: var(--font-size-code);
 }
 
 
@@ -199,35 +192,21 @@ button{
     background-color: var(--brand-color);
     color: var(--brand-text-color);
     cursor: pointer;
+    transition: filter 150ms ease, outline-color 150ms ease;
 }
 
-
-/* Focused state for buttons */
-button:focus{
-    background-color: var(--background-color);
-    color: var(--text-color);
-    border: var(--border-radius) solid var(--accent-color)
+button:enabled:hover,
+button.hover {
+    filter: invert(100%);
 }
 
-.focus{
-    background-color: var(--background-color);
-    color: var(--text-color);
-    border: var(--border-radius) solid var(--accent-color)
-}
-
-
-/* Hover state for buttons */
-button:hover{
-    background-color: var(--background-color);
-    color: var(--text-color);
-}
-
-.hover{
-    background-color: var(--background-color);
-    color: var(--text-color);
+button:focus-visible,
+button.focus {
+    outline: var(--spacing-small) solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 button:disabled{
-    background-color: var(--disabled-button-background-color);
-    color: var(--disabled-button-text-color);
+    filter: brightness(75%);
+    cursor: not-allowed;
 }
