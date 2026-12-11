@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700&display=swap');
 /* AI was used for most of the styling, and to turn many of the magic numbers into CSS variables */
-/* Untouched sections include the color choices, heading sizes, and font choice */
+/* Untouched sections include the color choices (except secondary and destructive button colors), heading sizes, and font choice */
 :root {
     /* Colors */
     --brand-color: #003de4;
@@ -8,6 +8,8 @@
     --text-color: #000000;
     --background-color: #87bfff;
     --accent-color: #dd0000;
+    --secondary-button-color: #176B63;
+    --destructive-button-color: #B42318;
 
     /* Typography */
     --font-family: "MuseoModerno", sans-serif;
@@ -193,6 +195,14 @@ button{
     color: var(--brand-text-color);
     cursor: pointer;
     transition: filter 150ms ease, outline-color 150ms ease;
+}
+
+.secondary-button {
+    background-color: var(--secondary-button-color);
+}
+
+.destructive-button {
+    background-color: var(--destructive-button-color);
 }
 
 button:enabled:hover,
